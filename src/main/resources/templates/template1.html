@@ -1,0 +1,52 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title th:text="${fullName} + ' - Resume'">Resume</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; color: #222; }
+    .header { border-bottom: 2px solid #eee; padding-bottom: 8px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 22px; }
+    .contact { font-size: 12px; margin-top:4px; color:#555; }
+    .section { margin-top: 12px; }
+    .section h2 { font-size: 14px; margin-bottom:6px; border-bottom: 1px solid #ddd; padding-bottom:4px; }
+    ul { margin: 0; padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1 th:text="${fullName}">Full Name</h1>
+    <div class="contact">
+      <span th:text="${email}">email@example.com</span> |
+      <span th:text="${phone}">+91-XXXXXXXX</span>
+    </div>
+    <div style="margin-top:8px;" th:if="${summary}">
+      <strong>Summary:</strong>
+      <div th:text="${summary}">Professional summary here</div>
+    </div>
+  </div>
+
+  <div class="section" th:if="${skills != null}">
+    <h2>Skills</h2>
+    <ul>
+      <li th:each="s : ${skills}" th:text="${s}">Skill</li>
+    </ul>
+  </div>
+
+  <div class="section" th:if="${experience != null and #lists.isNotEmpty(experience)}">
+    <h2>Experience</h2>
+    <ul>
+      <li th:each="e : ${experience}" th:text="${e}">Experience item</li>
+    </ul>
+  </div>
+
+  <div th:each="section : ${customSections}">
+    <div class="section">
+      <h2 th:text="${section.sectionName}">Section Name</h2>
+      <ul>
+        <li th:each="item : ${section.items}" th:text="${item}">item</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
